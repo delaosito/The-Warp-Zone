@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1) Servidor (API + página)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--reload"],
+      "cwd": "${workspaceFolder}",
+      "env": { "TIENDA_SECRET": "cambia-esta-clave-por-una-larga-y-propia-0123456789" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "2) Panel de escritorio",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/iniciar_panel.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Todo junto (servidor + panel)",
+      "configurations": ["1) Servidor (API + página)", "2) Panel de escritorio"],
+      "stopAll": true
+    }
+  ]
+}

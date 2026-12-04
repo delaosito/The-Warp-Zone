@@ -1,0 +1,13 @@
+[Unit]
+Description=The Warp Zone (API + pagina)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/tienda_tcg
+EnvironmentFile=/etc/tienda.env
+ExecStart=/opt/tienda_tcg/venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target

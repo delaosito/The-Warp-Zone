@@ -1,0 +1,18 @@
+# Datos y secretos: NUNCA subir
+tienda.db
+*.db
+media/
+.env
+*.env
+
+# Entorno y archivos generados
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

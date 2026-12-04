@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Warp Zone · Cartas TCG, sellado y preventas</title>
+  <meta name="description" content="The Warp Zone: cartas sueltas, producto sellado y preventas de TCG. Aparta en línea y paga en tienda.">
+  <meta name="theme-color" content="#0d0d0e">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Aplica el tema guardado antes de pintar, para que no parpadee */
+    try { document.documentElement.dataset.theme = localStorage.getItem("warp_tema") === "claro" ? "claro" : "nocturno"; } catch (e) { document.documentElement.dataset.theme = "nocturno"; }
+  </script>
+</head>
+<body>
+  <div id="fondo" aria-hidden="true"></div>
+  <a class="skip" href="#app">Saltar al contenido</a>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#/" aria-label="The Warp Zone, inicio">
+        <img src="assets/logo-icon.png" alt="">
+        <span>The Warp Zone</span>
+      </a>
+      <nav class="main" id="nav" aria-label="Principal"><!-- el menú lo arma app.js según el juego elegido --></nav>
+      <div class="spacer"></div>
+      <button class="tema-btn" id="tema-btn" type="button" aria-label="Cambiar tema" title="Cambiar entre tema nocturno y claro"></button>
+      <div id="cuenta" class="cuenta"></div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <noscript><p class="wrap" style="padding:48px 0">Necesitas activar JavaScript para ver la tienda.</p></noscript>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="foot-brand">The Warp Zone</span>
+      <span>Cartas TCG, producto sellado y preventas. Los pagos y entregas se hacen en tienda.</span>
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script src="monito.js"></script>
+</body>
+</html>
